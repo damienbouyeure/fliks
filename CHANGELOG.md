@@ -1,5 +1,23 @@
 # Changelog
 
+## [7.7.0](https://github.com/fliks-app/fliks/compare/v7.6.0...v7.7.0) (2026-12-10)
+
+
+### Features
+
+* **admin:** move api keys under advanced and rename sso to oauth ([#3474](https://github.com/fliks-app/fliks/issues/3474)) ([94fae20](https://github.com/fliks-app/fliks/commit/94fae207992e2bfab3a418dd255bd6f40eced0e0))
+* **streaming:** opt-in burn-in of styled subtitles ([#3477](https://github.com/fliks-app/fliks/issues/3477)) ([2311017](https://github.com/fliks-app/fliks/commit/231101753221a839899fa39bb2065471e455ef98))
+
+
+### Bug Fixes
+
+* **ci:** check out the amazon store images in the amazon job ([#3468](https://github.com/fliks-app/fliks/issues/3468)) ([e2bf0ad](https://github.com/fliks-app/fliks/commit/e2bf0ad660bee0d7e594a3fbe581193c62e14712))
+* **dashboard:** drop the needs-attention kpi card ([#3472](https://github.com/fliks-app/fliks/issues/3472)) ([ac70853](https://github.com/fliks-app/fliks/commit/ac70853dd4e01c94960956a4fd4131ad4b090259))
+* **desktop:** draw embedded subtitles from the container in direct play ([#3478](https://github.com/fliks-app/fliks/issues/3478)) ([225fa29](https://github.com/fliks-app/fliks/commit/225fa29ccc7e893b5a69561be8f5ce90770efcef))
+* **providers:** bundle the latest book, music, artwork and mapping providers ([#3471](https://github.com/fliks-app/fliks/issues/3471)) ([94d5622](https://github.com/fliks-app/fliks/commit/94d5622b9517d6170666e812a21bb499e59be7db))
+* **providers:** bundle tmdb 1.8.0 and tvdb 1.7.0 ([#3470](https://github.com/fliks-app/fliks/issues/3470)) ([f1c84bb](https://github.com/fliks-app/fliks/commit/f1c84bb6ebe461b60e2ef7aefe4d2c7c5675741c))
+* **store:** push every amazon listing image from store/ ([#3466](https://github.com/fliks-app/fliks/issues/3466)) ([dc7cbf8](https://github.com/fliks-app/fliks/commit/dc7cbf8aa0687b60cacbeaad18471ac596da07e8))
+
 ## [7.6.0](https://github.com/fliks-app/fliks/compare/v7.5.2...v7.6.0) (2026-12-09)
 
 
