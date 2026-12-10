@@ -84,8 +84,7 @@ class SubtitleOverlay {
 
     private void renderTextCues() {
         if (subtitleView == null) return;
-        List<Cue> out = new ArrayList<>(rawCues.size());
-        for (Cue c : rawCues) out.add(placed(c));
+        List<Cue> out = SubtitleCueLayout.place(rawCues, topMargin, bottomMargin);
         subtitleView.setBottomPaddingFraction(bottomMargin);
         subtitleView.setCues(out);
     }
@@ -111,7 +110,7 @@ class SubtitleOverlay {
     private float fontScale = 1f;
 
     /** Bottom padding only moves cues without a `line:`; top cues are re-anchored
-     *  in placed(), so each group keeps its own margin. */
+     *  in SubtitleCueLayout, so each group keeps its own margin. */
     void applyStyle(CaptionStyleCompat style, float fontScale, float bottomMarginFraction,
                     float topMarginFraction) {
         if (subtitleView == null) return;
@@ -133,27 +132,6 @@ class SubtitleOverlay {
             renderTextCues();
         });
         marginAnim.start();
-    }
-
-    /** A decoder that pins bottom cues to a line (SSA, tx3g) bypasses the bottom
-     *  padding, so those are re-anchored against the margin too. */
-    private Cue placed(Cue c) {
-        if (isTopCue(c)) {
-            return c.buildUpon().setLine(topMargin, Cue.LINE_TYPE_FRACTION)
-                    .setLineAnchor(Cue.ANCHOR_TYPE_START).build();
-        }
-        boolean pinnedBottom = c.line != Cue.DIMEN_UNSET
-                && (c.lineType == Cue.LINE_TYPE_FRACTION ? c.line > 0.6f : c.line < 0);
-        if (!pinnedBottom) return c;
-        return c.buildUpon()
-                .setLine(1f - bottomMargin,
-                        Cue.LINE_TYPE_FRACTION)
-                .setLineAnchor(Cue.ANCHOR_TYPE_END).build();
-    }
-
-    private static boolean isTopCue(Cue c) {
-        if (c.line == Cue.DIMEN_UNSET) return false;
-        return c.lineType == Cue.LINE_TYPE_FRACTION ? c.line < 0.4f : c.line >= 0;
     }
 
     private void applyTextSize() {
